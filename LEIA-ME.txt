@@ -14,7 +14,7 @@ Para atualizar o site no GitHub:
 5) Confirme em Commit changes.
 6) Quando a publicação atualizar, abra pelo Safari do iPhone.
 
-As quatro abas são: Móveis, Corte, Gerar PDF (proposta) e Contrato.
+As três abas são: Móveis, Orçamento e Contrato.
 O cálculo de móveis conserva o reajuste de 5%.
 O contrato reproduz as cláusulas fixas do documento enviado e permite trocar
 cliente, CPF, RG, endereço, objeto, valores, condições, data e prazo.
@@ -33,3 +33,10 @@ Conferir dados e texto do contrato antes de assinar.
 
 NOTA: textos muito longos que não caibam nas quatro páginas do modelo
 apresentarão aviso de erro em vez de serem cortados sem aviso.
+
+ATUALIZAÇÃO POINT 12x (05/12/2026)
+Valor a digitar = valor à vista / 0,9728; total cliente = valor a digitar x 1,2211.
+Arredondamento em centavos a cada etapa. Desconto à vista aproximado: 20,33%.
+Repasse da taxa de parcelamento ativado, recebimento na hora.
+Confira a taxa e o total na maquininha; se as condições mudarem, atualize a fórmula.
+O valor das parcelas é aproximado; a maquininha distribui os centavos.
