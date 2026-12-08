@@ -150,8 +150,8 @@ html,body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <label>Projeto<input id="projeto" maxlength="160" placeholder="Ex.: Dormitório casal, cozinha planejada..." required=""/></label>
 <label>Descrição dos móveis e serviços<textarea id="descricao" maxlength="3500" placeholder="Descreva os móveis, materiais, acabamentos e o que está incluso ou não no orçamento." required="" rows="6"></textarea></label>
 <div class="two"><label>Prazo de execução (dias úteis)<input id="prazo" max="9999" min="1" required="" step="1" type="number" value="90"/></label><label>Valor à vista (R$)<input id="avista" inputmode="decimal" placeholder="Ex.: 15.980,00" required=""/></label></div>
-<div class="resultbox"><span>VALORES CALCULADOS AUTOMATICAMENTE</span><div class="pricepair"><div><small>À vista</small><strong id="mostraAvista">R$ 0,00</strong></div><div><small>A prazo (12x)</small><strong id="mostraPrazo">R$ 0,00</strong></div></div><div class="installment">Cartão em 12x (aprox.): <b id="mostraParcelas">R$ 0,00</b></div><div class="installment"><span>Valor a digitar na Point</span><b id="mostraPoint">R$ 0,00</b></div><p class="hint" style="margin-top:8px">Uso interno: na Point, selecione 12x e mantenha o repasse da taxa de parcelamento ativado. O cliente paga o valor a prazo acima. Confira o total na maquininha antes de cobrar.</p></div>
-<p class="hint">O PDF anuncia desconto à vista de aproximadamente 20,33%. O valor a prazo segue a simulação da Point (12x, recebimento na hora). As parcelas podem variar alguns centavos. A data é a de hoje e a validade é de 7 dias.</p>
+<div class="resultbox"><span>VALORES CALCULADOS AUTOMATICAMENTE</span><div class="pricepair"><div><small>À vista</small><strong id="mostraAvista">R$ 0,00</strong></div><div><small>A prazo (12x)</small><strong id="mostraPrazo">R$ 0,00</strong></div></div><div class="installment">Cartão em 12x (aprox.): <b id="mostraParcelas">R$ 0,00</b></div><div class="installment"><span>Valor a digitar na Point</span><b id="mostraPoint">R$ 0,00</b></div><p class="hint" style="margin-top:8px">Uso interno: digite o valor a prazo na Point, selecione 12x e mantenha o repasse da taxa de parcelamento desativado. O cliente paga o valor a prazo acima. Confira o total na maquininha antes de cobrar.</p></div>
+<p class="hint">O PDF anuncia desconto à vista de aproximadamente 12,79%. O valor a prazo compensa a taxa de 12,79% descontada do total (12x, repasse desativado). As parcelas podem variar alguns centavos. A data é a de hoje e a validade é de 7 dias.</p>
 <button class="primary" id="btnGerarPdf" type="submit">Preparar proposta em PDF</button><div hidden="" id="pdfActions"><button class="primary" id="btnCompartilhar" type="button">Compartilhar PDF no iPhone</button><button class="textbutton" id="btnBaixar" type="button">Baixar PDF com nome automático</button></div><p aria-live="polite" class="hint" id="pdfStatus" role="status">O arquivo será salvo com o nome do cliente e do projeto.</p></form></section>
 <section class="panel" id="contrato"><div class="sectiontitle"><h2>Gerar contrato</h2><p>Preencha somente as informações que mudam. As cláusulas da MP Planejados permanecem como no documento original.</p></div>
 <form id="formContrato">
@@ -176,7 +176,7 @@ html,body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <button class="primary" id="ctPreparar" type="submit">Preparar contrato em PDF</button>
 <div hidden="" id="ctActions"><button class="primary" id="ctCompartilhar" type="button">Compartilhar PDF no iPhone</button><button class="textbutton" id="ctBaixar" type="button">Baixar contrato em PDF</button></div>
 <p aria-live="polite" class="hint" id="ctStatus" role="status">O PDF será gerado no próprio aparelho.</p>
-</form></section></main><footer>MP Planejados · Ferramentas de uso interno · POINT 12x · 05/12/2026 · TABELA 5% · Branco R$ 1.260 · Amadeirado R$ 1.470 · Ripado R$ 1.260 · Provençal R$ 1.911</footer></div>
+</form></section></main><footer>MP Planejados · Ferramentas de uso interno · POINT 12x (12,79%) · 08/12/2026 · TABELA 5% · Branco R$ 1.260 · Amadeirado R$ 1.470 · Ripado R$ 1.260 · Provençal R$ 1.911</footer></div>
 <div class="printArea" id="printArea">
 <div class="print-top"><div class="print-proposta"><div class="proposal-title">PROPOSTA</div><div class="proposal-date"><span>Data</span><span id="docData"></span></div><div class="proposal-date"><span>Válido até</span><span id="docValidade"></span></div></div><img alt="MP Planejados" class="print-logo" src="img/logo-mp.svg"/></div>
 <div class="customer-grid"><div class="key">Nome do cliente</div><div id="docCliente"></div><div class="key">Contato do cliente</div><div></div><div class="key">e-mail do cliente</div><div></div><div class="key">Endereço</div><div></div><div class="key">Projeto</div><div id="docProjeto"></div></div>
@@ -185,7 +185,7 @@ html,body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 <div class="payment-title">Valores e forma de pagamento</div><div class="payment-labels"><div>Descrição</div><div>Valores</div></div>
 <div class="payment-row"><div>Valor total do orçamento</div><div class="payment-total-cell"><span class="payment-total-symbol">R$</span><strong class="payment-total-number" id="docPrazoTotal"></strong></div></div>
 <div class="payment-row"><div>Ou parcelamos no cartão de crédito (parcela aproximada):</div><div class="payment-split"><b>12x</b><strong id="docParcela"></strong></div></div>
-<div class="payment-row"><div id="docDesconto">Ou se preferir temos um super desconto de aprox. 20,33% para pagamento em dinheiro ou transferência bancária.</div><div class="payment-split green"><b>À Vista</b><strong id="docAvista"></strong></div></div>
+<div class="payment-row"><div id="docDesconto">Ou se preferir temos um super desconto de aprox. 12,79% para pagamento em dinheiro ou transferência bancária.</div><div class="payment-split green"><b>À Vista</b><strong id="docAvista"></strong></div></div>
 <div class="payment-divider"></div><div class="payment-condition">Para pagamento <u>à vista</u> será cobrado 50% no ato da encomenda, e o restante na entrega do produto.</div><div class="payment-condition payment-condition-2">Para pagamento com cartões de crédito será cobrado o valor total no ato da encomenda.</div>
 <div class="small-heading">Dados bancários para transferência</div>
 <div class="bank-table"><div class="bank-header"><span>Titular</span><span>CNPJ</span><span>Banco</span><span>Código</span><span>Agência</span><span>Conta Corrente</span></div><div class="bank-row"><span>Marcelo Henrique Gonzaga</span><span>24.664.391/0001-07</span><span>Inter</span><span>077</span><span>0001</span><span>506361225</span></div><div class="bank-pix"><span>Transferência via PIX</span><span>24.664.391/0001-07</span></div></div>
@@ -204,16 +204,16 @@ $('formMoveis').addEventListener('submit',event=>{event.preventDefault();const h
 $('usarNoPdf').addEventListener('click',()=>{if(lastFurnitureValue===null)return;$('avista').value=lastFurnitureValue.toFixed(2).replace('.',',');clearPrepared();updateQuote();openTab('pdf');});
 $('formCorte').addEventListener('submit',event=>{event.preventDefault();const len=Number($('comprimento').value),speed=Number($('velocidade').value);if(!(len>0&&speed>0))return;const min=len/speed/60,cost=min*5;$('resultadoCorte').innerHTML=`<span>CUSTO DO CORTE</span><strong>${currency(cost)}</strong><small>Tempo estimado: ${min.toFixed(1).replace('.',',')} min</small>`;});
 function parseBRL(s){s=String(s).trim().replace(/\s/g,'').replace(/R\$/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s);}
-// Point: taxas inferidas das três simulações (recebimento na hora, 12x, repasse ligado).
+// Point: nova oferta informada em 08/12/2026 (12x, repasse desligado, sem taxa adicional de recebimento).
 // Trabalha em centavos e arredonda cada etapa, como os valores exibidos na maquininha.
-const point12x={recebimento:272,parcelamento:2211}; // pontos-base: 2,72% e 22,11%
+const point12x={recebimento:0,parcelamento:1279}; // pontos-base: 0% e 12,79%
 function calculateQuote(cash){
  const cashCents=Math.round(cash*100);
  if(!Number.isSafeInteger(cashCents)||cashCents<=0||cashCents>Number.MAX_SAFE_INTEGER/20000)return null;
- const pointCents=Math.round(cashCents*10000/(10000-point12x.recebimento));
- const creditCents=Math.round(pointCents*(10000+point12x.parcelamento)/10000);
+ const creditCents=Math.round(cashCents*10000/(10000-point12x.parcelamento));
+ const pointCents=creditCents;
  const instalmentCents=Math.round(creditCents/12);
- return {cash:cashCents/100,point:pointCents/100,credit:creditCents/100,instalment:instalmentCents/100,discount:100*(1-(10000-point12x.recebimento)/(10000+point12x.parcelamento))};
+ return {cash:cashCents/100,point:pointCents/100,credit:creditCents/100,instalment:instalmentCents/100,discount:point12x.parcelamento/100};
 }
 function updateQuote(){
  const q=calculateQuote(parseBRL($('avista').value));

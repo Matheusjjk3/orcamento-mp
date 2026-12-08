@@ -34,9 +34,8 @@ Conferir dados e texto do contrato antes de assinar.
 NOTA: textos muito longos que não caibam nas quatro páginas do modelo
 apresentarão aviso de erro em vez de serem cortados sem aviso.
 
-ATUALIZAÇÃO POINT 12x (05/12/2026)
-Valor a digitar = valor à vista / 0,9728; total cliente = valor a digitar x 1,2211.
-Arredondamento em centavos a cada etapa. Desconto à vista aproximado: 20,33%.
-Repasse da taxa de parcelamento ativado, recebimento na hora.
-Confira a taxa e o total na maquininha; se as condições mudarem, atualize a fórmula.
-O valor das parcelas é aproximado; a maquininha distribui os centavos.
+ATUALIZAÇÃO POINT 12x (08/12/2026)
+Taxa de 12,79% descontada do total. Repasse desativado.
+Total a prazo = valor à vista / 0,8721, arredondado em centavos.
+Digite o total a prazo na Point. Desconto à vista: 12,79%.
+Confira o total e o líquido antes de cobrar. Parcelas aproximadas.
